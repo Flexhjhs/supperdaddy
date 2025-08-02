@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Superdaddy Memecoin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(106, 27, 154, 0.1) 0%, rgba(40, 19, 77, 0) 70%);
+            z-index: -1;
+        }
+        
+        .logo {
+            width: 180px;
+            height: 180px;
+            margin-bottom: 25px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #6a1b9a, #9c27b0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(156, 39, 176, 0.4);
+            border: 5px solid #ff9800;
+            animation: pulse 3s infinite;
+        }
+        
+        .logo img {
+            max-width: 80%;
+            border-radius: 50%;
+        }
+        
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #ff9800, #ff5722);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(255, 152, 0, 0.3);
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            color: #e0e0e0;
+        }
+        
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            min-width: 220px;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: 2px solid transparent;
+        }
+        
+        .btn i {
+            margin-right: 10px;
+            font-size: 1.4rem;
+        }
+        
+        .twitter {
+            background: #1DA1F2;
+            color: white;
+        }
+        
+        .telegram {
+            background: #0088cc;
+            color: white;
+        }
+        
+        .whitepaper {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .contract {
+            background: #9C27B0;
+            color: white;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .tokenomics {
+            padding: 80px 20px;
+            background: #0d0c1d;
+            text-align: center;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #ff9800;
+        }
+        
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            width: 220px;
+            border: 1px solid rgba(255, 152, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #ff9800;
+        }
+        
+        .stat-label {
+            color: #b0b0b0;
+            font-size: 1.1rem;
+        }
+        
+        .contract-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .contract-popup.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .popup-content {
+            background: #1a1a2e;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            border: 2px solid #ff9800;
+            position: relative;
+        }
+        
+        .close-popup {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #ff9800;
+        }
+        
+        .contract-address {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 25px 0;
+            font-family: monospace;
+            word-break: break-all;
+            font-size: 1.1rem;
+            color: #4CAF50;
+        }
+        
+        .copy-btn {
+            background: #ff9800;
+            color: #000;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        
+        .copy-btn:hover {
+            background: #ff5722;
+            color: white;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(156, 39, 176, 0.6); }
+            70% { transform: scale(1.02); box-shadow: 0 0 0 20px rgba(156, 39, 176, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(156, 39, 176, 0); }
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8rem; }
+            .tagline { font-size: 1.2rem; }
+            .btn { min-width: 100%; margin-bottom: 15px; }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="logo">
+            <img src="https://drive.google.com/uc?export=view&id=1a3A1OVS4rMZmNeTdPiZ1Yz2L63BcBvCx" alt="Superdaddy Logo">
+        </div>
+        <h1>SUPERDADDY</h1>
+        <p class="tagline">The meme coin that's taking over the crypto world with style and power!</p>
+        
+        <div class="buttons">
+            <a href="https://x.com/i/communities/1950953109653754266" class="btn twitter">
+                <i class="fab fa-twitter"></i> Twitter
+            </a>
+            
+            <a href="https://t.me/SUPERMANDADDY1" class="btn telegram">
+                <i class="fab fa-telegram"></i> Telegram
+            </a>
+            
+            <a href="https://drive.google.com/file/d/1USrtYTeeWhoJY6aG2QSSOnbOZNmQW3a2/view?usp=sharing" class="btn whitepaper">
+                <i class="fas fa-file-alt"></i> White Paper
+            </a>
+            
+            <div class="btn contract" id="contractBtn">
+                <i class="fas fa-wallet"></i> Contract Address
+            </div>
+        </div>
+    </section>
+    
+    <!-- Tokenomics Section -->
+    <section class="tokenomics">
+        <h2 class="section-title">TOKENOMICS</h2>
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-value">1B</div>
+                <div class="stat-label">Total Supply</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">0%</div>
+                <div class="stat-label">Buy Tax</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">0%</div>
+                <div class="stat-label">Sell Tax</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">100%</div>
+                <div class="stat-label">Community Owned</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contract Address Popup -->
+    <div class="contract-popup" id="contractPopup">
+        <div class="popup-content">
+            <div class="close-popup" id="closePopup">
+                <i class="fas fa-times"></i>
+            </div>
+            <h2>CONTRACT ADDRESS</h2>
+            <p>Add your contract address below:</p>
+            <div class="contract-address" id="contractAddressDisplay">
+                [YOUR_CONTRACT_ADDRESS_HERE]
+            </div>
+            <button class="copy-btn" id="copyBtn">Copy Address</button>
+        </div>
+    </div>
+    
+    <script>
+        // Contract Address Popup
+        const contractBtn = document.getElementById('contractBtn');
+        const contractPopup = document.getElementById('contractPopup');
+        const closePopup = document.getElementById('closePopup');
+        const copyBtn = document.getElementById('copyBtn');
+        const contractAddressDisplay = document.getElementById('contractAddressDisplay');
+        
+        contractBtn.addEventListener('click', () => {
+            contractPopup.classList.add('active');
+        });
+        
+        closePopup.addEventListener('click', () => {
+            contractPopup.classList.remove('active');
+        });
+        
+        copyBtn.addEventListener('click', () => {
+            const textArea = document.createElement('textarea');
+            textArea.value = contractAddressDisplay.textContent;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+            
+            // Visual feedback
+            const originalText = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
+            copyBtn.style.background = '#4CAF50';
+            
+            setTimeout(() => {
+                copyBtn.textContent = originalText;
+                copyBtn.style.background = '#ff9800';
+            }, 2000);
+        });
+        
+        // Close popup when clicking outside
+        contractPopup.addEventListener('click', (e) => {
+            if (e.target === contractPopup) {
+                contractPopup.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
